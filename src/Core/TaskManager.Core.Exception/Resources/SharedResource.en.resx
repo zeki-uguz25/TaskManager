@@ -1,0 +1,305 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+		Microsoft ResX Schema
+
+		Version 1.3
+
+		The primary goals of this format is to allow a simple XML format 
+		that is mostly human readable. The generation and parsing of the 
+		various data types are done through the TypeConverter classes 
+		associated with the data types.
+
+		Example:
+
+		... ado.net/XML headers & schema ...
+		<resheader name="resmimetype">text/microsoft-resx</resheader>
+		<resheader name="version">1.3</resheader>
+		<resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+		<resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+		<data name="Name1">this is my long string</data>
+		<data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+		<data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+			[base64 mime encoded serialized .NET Framework object]
+		</data>
+		<data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+			[base64 mime encoded string representing a byte array form of the .NET Framework object]
+		</data>
+
+		There are any number of "resheader" rows that contain simple 
+		name/value pairs.
+
+		Each data row contains a name, and value. The row also contains a 
+		type or mimetype. Type corresponds to a .NET class that support 
+		text/value conversion through the TypeConverter architecture. 
+		Classes that don't support this are serialized and stored with the 
+		mimetype set.
+
+		The mimetype is used for serialized objects, and tells the 
+		ResXResourceReader how to depersist the object. This is currently not 
+		extensible. For a given mimetype the value must be set accordingly:
+
+		Note - application/x-microsoft.net.object.binary.base64 is the format 
+		that the ResXResourceWriter will generate, however the reader can 
+		read any of the formats listed below.
+
+		mimetype: application/x-microsoft.net.object.binary.base64
+		value   : The object must be serialized with 
+			: System.Serialization.Formatters.Binary.BinaryFormatter
+			: and then encoded with base64 encoding.
+
+		mimetype: application/x-microsoft.net.object.soap.base64
+		value   : The object must be serialized with 
+			: System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+			: and then encoded with base64 encoding.
+
+		mimetype: application/x-microsoft.net.object.bytearray.base64
+		value   : The object must be serialized into a byte array 
+			: using a System.ComponentModel.TypeConverter
+			: and then encoded with base64 encoding.
+	-->
+	
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>1.3</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="Team.NotFound" xml:space="preserve">
+		<value>Team not found.</value>
+	</data>
+	<data name="Team.NotMember" xml:space="preserve">
+		<value>You are not a member of this team.</value>
+	</data>
+	<data name="Team.NotAuthorized" xml:space="preserve">
+		<value>You are not authorized to perform this action.</value>
+	</data>
+	<data name="Team.ManagerOnly" xml:space="preserve">
+		<value>Only the team manager can perform this action.</value>
+	</data>
+	<data name="Team.VoteRequiredForManager" xml:space="preserve">
+		<value>A vote must be initiated to change the manager role.</value>
+	</data>
+	<data name="Team.InvalidRole" xml:space="preserve">
+		<value>Invalid role.</value>
+	</data>
+	<data name="Member.NotFound" xml:space="preserve">
+		<value>Member not found.</value>
+	</data>
+	<data name="Member.AlreadyMember" xml:space="preserve">
+		<value>You are already a member of this team.</value>
+	</data>
+	<data name="Member.CannotKickManager" xml:space="preserve">
+		<value>A manager cannot be kicked.</value>
+	</data>
+	<data name="Member.ModeratorKickManagerOnly" xml:space="preserve">
+		<value>Only a manager can kick a moderator.</value>
+	</data>
+	<data name="Member.Membership.NotFound" xml:space="preserve">
+		<value>Membership not found.</value>
+	</data>
+	<data name="Member.OnlyFormerMembersCanJoinDirectly" xml:space="preserve">
+		<value>Only former members can join this team directly.</value>
+	</data>
+	<data name="JoinRequest.NotFound" xml:space="preserve">
+		<value>Join request not found.</value>
+	</data>
+	<data name="JoinRequest.AlreadyPending" xml:space="preserve">
+		<value>You already have a pending join request.</value>
+	</data>
+	<data name="JoinRequest.AlreadyProcessed" xml:space="preserve">
+		<value>This join request has already been processed.</value>
+	</data>
+	<data name="Vote.NotFound" xml:space="preserve">
+		<value>Active vote session not found.</value>
+	</data>
+	<data name="Vote.ManagerOnly" xml:space="preserve">
+		<value>Only managers can vote.</value>
+	</data>
+	<data name="Vote.AlreadyVoted" xml:space="preserve">
+		<value>You have already voted.</value>
+	</data>
+	<data name="Vote.AlreadyActive" xml:space="preserve">
+		<value>There is already an active vote for this manager.</value>
+	</data>
+	<data name="Vote.TargetManager.NotFound" xml:space="preserve">
+		<value>Target manager not found.</value>
+	</data>
+	<data name="User.NotFound" xml:space="preserve">
+		<value>User not found.</value>
+	</data>
+	<data name="User.AlreadyBanned" xml:space="preserve">
+		<value>User is already banned.</value>
+	</data>
+	<data name="User.NotBanned" xml:space="preserve">
+		<value>User is not banned.</value>
+	</data>
+	<data name="Auth.EmailAlreadyExists" xml:space="preserve">
+		<value>This email address is already in use.</value>
+	</data>
+	<data name="Auth.InvalidCredentials" xml:space="preserve">
+		<value>Invalid email or password.</value>
+	</data>
+	<data name="Auth.UserBanned" xml:space="preserve">
+		<value>Your account has been banned.</value>
+	</data>
+	<data name="Auth.EmailNotVerified" xml:space="preserve">
+		<value>You must verify your email address.</value>
+	</data>
+	<data name="Auth.InvalidRefreshToken" xml:space="preserve">
+		<value>Invalid refresh token.</value>
+	</data>
+	<data name="Auth.RevokedRefreshToken" xml:space="preserve">
+		<value>This token has been revoked.</value>
+	</data>
+	<data name="Auth.ExpiredRefreshToken" xml:space="preserve">
+		<value>Refresh token has expired.</value>
+	</data>
+	<data name="Auth.EmailAlreadyVerified" xml:space="preserve">
+		<value>Email address is already verified.</value>
+	</data>
+	<data name="Auth.ExpiredVerificationToken" xml:space="preserve">
+		<value>Verification token has expired. Please request a new verification email.</value>
+	</data>
+	<data name="Auth.InvalidVerificationToken" xml:space="preserve">
+		<value>Invalid verification token.</value>
+	</data>
+	<data name="Auth.InvalidPasswordResetToken" xml:space="preserve">
+		<value>Invalid password reset token.</value>
+	</data>
+	<data name="Auth.ExpiredPasswordResetToken" xml:space="preserve">
+		<value>Password reset token has expired. Please create a new request.</value>
+	</data>
+	<data name="Auth.InvalidLogoutToken" xml:space="preserve">
+		<value>Invalid token.</value>
+	</data>
+	<data name="Task.NotFound" xml:space="preserve">
+		<value>Task not found.</value>
+	</data>
+	<data name="Task.NotAuthorized" xml:space="preserve">
+		<value>You are not authorized to perform this action.</value>
+	</data>
+	<data name="Task.ManagerOnly" xml:space="preserve">
+		<value>Only the team manager can perform this action.</value>
+	</data>
+	<data name="Task.ManagerOnlyCreateMain" xml:space="preserve">
+		<value>Main tasks can only be created by the team manager.</value>
+	</data>
+	<data name="Task.ManagerOrModeratorOnly" xml:space="preserve">
+		<value>Only the team manager or moderator can perform this action.</value>
+	</data>
+	<data name="Task.NoSubTaskUnderSubTask" xml:space="preserve">
+		<value>A sub-task cannot be created under another sub-task.</value>
+	</data>
+	<data name="Task.AlreadyAssigned" xml:space="preserve">
+		<value>This user is already assigned to the task.</value>
+	</data>
+	<data name="Task.NotAssigned" xml:space="preserve">
+		<value>You are not assigned to this task.</value>
+	</data>
+	<data name="Task.MaxAssigneeReached" xml:space="preserve">
+		<value>The maximum number of assignees for this task has been reached.</value>
+	</data>
+	<data name="Task.CannotAssignManager" xml:space="preserve">
+		<value>A manager cannot directly assign another manager to a task.</value>
+	</data>
+	<data name="Task.AlreadyApplied" xml:space="preserve">
+		<value>You have already applied for this task.</value>
+	</data>
+	<data name="Task.Application.NotFound" xml:space="preserve">
+		<value>Application not found.</value>
+	</data>
+	<data name="Task.Application.AlreadyProcessed" xml:space="preserve">
+		<value>This application has already been processed.</value>
+	</data>
+	<data name="Task.NotInReview" xml:space="preserve">
+		<value>The task is not in review status.</value>
+	</data>
+	<data name="Task.CannotReopen" xml:space="preserve">
+		<value>Only rejected or passive tasks can be reopened.</value>
+	</data>
+	<data name="Task.InvalidAction" xml:space="preserve">
+		<value>Invalid action.</value>
+	</data>
+	<data name="Messaging.Channel.NotFound" xml:space="preserve">
+		<value>Messaging channel not found.</value>
+	</data>
+	<data name="Messaging.NotParticipant" xml:space="preserve">
+		<value>You do not have access to this channel.</value>
+	</data>
+	<data name="User.NotAuthorized" xml:space="preserve">
+		<value>You are not authorized to perform this action.</value>
+	</data>
+	<data name="Support.Ticket.NotFound" xml:space="preserve">
+		<value>Support ticket not found.</value>
+	</data>
+	<data name="Support.Ticket.AlreadyClosed" xml:space="preserve">
+		<value>This support ticket is already closed.</value>
+	</data>
+	<data name="Support.Ticket.NotAuthorized" xml:space="preserve">
+		<value>You do not have access to this support ticket.</value>
+	</data>
+	<data name="Team.InviteAlreadySent" xml:space="preserve">
+		<value>An invitation has already been sent to this user.</value>
+	</data>
+	<data name="Team.InviteNotFound" xml:space="preserve">
+		<value>Invitation not found.</value>
+	</data>
+	<data name="Ban.PermanentRequestAlreadyPending" xml:space="preserve">
+		<value>There is already a pending permanent ban request for this user.</value>
+	</data>
+	<data name="Ban.RequestNotFound" xml:space="preserve">
+		<value>Ban request not found.</value>
+	</data>
+	<data name="Ban.RequestAlreadyReviewed" xml:space="preserve">
+		<value>This ban request has already been reviewed.</value>
+	</data>
+	<data name="Attachment.NotFound" xml:space="preserve">
+		<value>Attachment not found.</value>
+	</data>
+	<data name="Attachment.Empty" xml:space="preserve">
+		<value>File cannot be empty.</value>
+	</data>
+	<data name="Attachment.TooLarge" xml:space="preserve">
+		<value>File size cannot exceed 10 MB.</value>
+	</data>
+	<data name="Attachment.InvalidType" xml:space="preserve">
+		<value>Unsupported file type.</value>
+	</data>
+	<data name="Attachment.NotAuthorized" xml:space="preserve">
+		<value>You are not authorized to delete this attachment.</value>
+	</data>
+</root>

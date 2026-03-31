@@ -1,0 +1,305 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+		Microsoft ResX Schema
+
+		Version 1.3
+
+		The primary goals of this format is to allow a simple XML format 
+		that is mostly human readable. The generation and parsing of the 
+		various data types are done through the TypeConverter classes 
+		associated with the data types.
+
+		Example:
+
+		... ado.net/XML headers & schema ...
+		<resheader name="resmimetype">text/microsoft-resx</resheader>
+		<resheader name="version">1.3</resheader>
+		<resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+		<resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+		<data name="Name1">this is my long string</data>
+		<data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+		<data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+			[base64 mime encoded serialized .NET Framework object]
+		</data>
+		<data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+			[base64 mime encoded string representing a byte array form of the .NET Framework object]
+		</data>
+
+		There are any number of "resheader" rows that contain simple 
+		name/value pairs.
+
+		Each data row contains a name, and value. The row also contains a 
+		type or mimetype. Type corresponds to a .NET class that support 
+		text/value conversion through the TypeConverter architecture. 
+		Classes that don't support this are serialized and stored with the 
+		mimetype set.
+
+		The mimetype is used for serialized objects, and tells the 
+		ResXResourceReader how to depersist the object. This is currently not 
+		extensible. For a given mimetype the value must be set accordingly:
+
+		Note - application/x-microsoft.net.object.binary.base64 is the format 
+		that the ResXResourceWriter will generate, however the reader can 
+		read any of the formats listed below.
+
+		mimetype: application/x-microsoft.net.object.binary.base64
+		value   : The object must be serialized with 
+			: System.Serialization.Formatters.Binary.BinaryFormatter
+			: and then encoded with base64 encoding.
+
+		mimetype: application/x-microsoft.net.object.soap.base64
+		value   : The object must be serialized with 
+			: System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+			: and then encoded with base64 encoding.
+
+		mimetype: application/x-microsoft.net.object.bytearray.base64
+		value   : The object must be serialized into a byte array 
+			: using a System.ComponentModel.TypeConverter
+			: and then encoded with base64 encoding.
+	-->
+	
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>1.3</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="Team.NotFound" xml:space="preserve">
+		<value>Takım bulunamadı.</value>
+	</data>
+	<data name="Team.NotMember" xml:space="preserve">
+		<value>Bu takımın üyesi değilsiniz.</value>
+	</data>
+	<data name="Team.NotAuthorized" xml:space="preserve">
+		<value>Bu işlemi yapmaya yetkiniz yok.</value>
+	</data>
+	<data name="Team.ManagerOnly" xml:space="preserve">
+		<value>Bu işlemi yalnızca takım yöneticisi yapabilir.</value>
+	</data>
+	<data name="Team.VoteRequiredForManager" xml:space="preserve">
+		<value>Manager rolü değişikliği için oylama başlatılmalıdır.</value>
+	</data>
+	<data name="Team.InvalidRole" xml:space="preserve">
+		<value>Geçersiz rol.</value>
+	</data>
+	<data name="Member.NotFound" xml:space="preserve">
+		<value>Üye bulunamadı.</value>
+	</data>
+	<data name="Member.AlreadyMember" xml:space="preserve">
+		<value>Bu takımda zaten üyesiniz.</value>
+	</data>
+	<data name="Member.CannotKickManager" xml:space="preserve">
+		<value>Yönetici çıkarılamaz.</value>
+	</data>
+	<data name="Member.ModeratorKickManagerOnly" xml:space="preserve">
+		<value>Moderatörü yalnızca yönetici çıkarabilir.</value>
+	</data>
+	<data name="Member.Membership.NotFound" xml:space="preserve">
+		<value>Üyelik bulunamadı.</value>
+	</data>
+	<data name="Member.OnlyFormerMembersCanJoinDirectly" xml:space="preserve">
+		<value>Bu takıma yalnızca eski üyeler doğrudan katılabilir.</value>
+	</data>
+	<data name="JoinRequest.NotFound" xml:space="preserve">
+		<value>Katılım isteği bulunamadı.</value>
+	</data>
+	<data name="JoinRequest.AlreadyPending" xml:space="preserve">
+		<value>Zaten bekleyen bir katılım isteğiniz var.</value>
+	</data>
+	<data name="JoinRequest.AlreadyProcessed" xml:space="preserve">
+		<value>Bu katılım isteği zaten işleme alınmış.</value>
+	</data>
+	<data name="Vote.NotFound" xml:space="preserve">
+		<value>Aktif oylama bulunamadı.</value>
+	</data>
+	<data name="Vote.ManagerOnly" xml:space="preserve">
+		<value>Yalnızca yöneticiler oy kullanabilir.</value>
+	</data>
+	<data name="Vote.AlreadyVoted" xml:space="preserve">
+		<value>Zaten oy kullandınız.</value>
+	</data>
+	<data name="Vote.AlreadyActive" xml:space="preserve">
+		<value>Bu yönetici için zaten aktif bir oylama var.</value>
+	</data>
+	<data name="Vote.TargetManager.NotFound" xml:space="preserve">
+		<value>Hedef yönetici bulunamadı.</value>
+	</data>
+	<data name="User.NotFound" xml:space="preserve">
+		<value>Kullanıcı bulunamadı.</value>
+	</data>
+	<data name="User.AlreadyBanned" xml:space="preserve">
+		<value>Kullanıcı zaten banlanmış.</value>
+	</data>
+	<data name="User.NotBanned" xml:space="preserve">
+		<value>Kullanıcı banlı değil.</value>
+	</data>
+	<data name="Auth.EmailAlreadyExists" xml:space="preserve">
+		<value>Bu e-posta adresi zaten kullanılıyor.</value>
+	</data>
+	<data name="Auth.InvalidCredentials" xml:space="preserve">
+		<value>E-posta veya şifre hatalı.</value>
+	</data>
+	<data name="Auth.UserBanned" xml:space="preserve">
+		<value>Hesabınız banlanmıştır.</value>
+	</data>
+	<data name="Auth.EmailNotVerified" xml:space="preserve">
+		<value>E-posta adresinizi doğrulamanız gerekmektedir.</value>
+	</data>
+	<data name="Auth.InvalidRefreshToken" xml:space="preserve">
+		<value>Geçersiz refresh token.</value>
+	</data>
+	<data name="Auth.RevokedRefreshToken" xml:space="preserve">
+		<value>Bu token iptal edilmiş.</value>
+	</data>
+	<data name="Auth.ExpiredRefreshToken" xml:space="preserve">
+		<value>Refresh token süresi dolmuş.</value>
+	</data>
+	<data name="Auth.EmailAlreadyVerified" xml:space="preserve">
+		<value>E-posta adresi zaten doğrulanmış.</value>
+	</data>
+	<data name="Auth.ExpiredVerificationToken" xml:space="preserve">
+		<value>Doğrulama token süresi dolmuş. Lütfen yeni bir doğrulama e-postası isteyin.</value>
+	</data>
+	<data name="Auth.InvalidVerificationToken" xml:space="preserve">
+		<value>Geçersiz doğrulama token.</value>
+	</data>
+	<data name="Auth.InvalidPasswordResetToken" xml:space="preserve">
+		<value>Geçersiz şifre sıfırlama token.</value>
+	</data>
+	<data name="Auth.ExpiredPasswordResetToken" xml:space="preserve">
+		<value>Şifre sıfırlama token süresi dolmuş. Lütfen yeni bir istek oluşturun.</value>
+	</data>
+	<data name="Auth.InvalidLogoutToken" xml:space="preserve">
+		<value>Geçersiz token.</value>
+	</data>
+	<data name="Task.NotFound" xml:space="preserve">
+		<value>Görev bulunamadı.</value>
+	</data>
+	<data name="Task.NotAuthorized" xml:space="preserve">
+		<value>Bu işlemi yapmaya yetkiniz yok.</value>
+	</data>
+	<data name="Task.ManagerOnly" xml:space="preserve">
+		<value>Bu işlemi yalnızca ekip yöneticisi yapabilir.</value>
+	</data>
+	<data name="Task.ManagerOnlyCreateMain" xml:space="preserve">
+		<value>Ana görev yalnızca ekip yöneticisi tarafından oluşturulabilir.</value>
+	</data>
+	<data name="Task.ManagerOrModeratorOnly" xml:space="preserve">
+		<value>Bu işlemi yalnızca ekip yöneticisi veya moderatörü yapabilir.</value>
+	</data>
+	<data name="Task.NoSubTaskUnderSubTask" xml:space="preserve">
+		<value>Alt görevin altına alt görev oluşturulamaz.</value>
+	</data>
+	<data name="Task.AlreadyAssigned" xml:space="preserve">
+		<value>Bu kullanıcı göreve zaten atanmış.</value>
+	</data>
+	<data name="Task.NotAssigned" xml:space="preserve">
+		<value>Bu göreve atanmış değilsiniz.</value>
+	</data>
+	<data name="Task.MaxAssigneeReached" xml:space="preserve">
+		<value>Bu görev için maksimum çalışan sayısına ulaşıldı.</value>
+	</data>
+	<data name="Task.CannotAssignManager" xml:space="preserve">
+		<value>Yönetici başka bir yöneticiyi göreve doğrudan atayamaz.</value>
+	</data>
+	<data name="Task.AlreadyApplied" xml:space="preserve">
+		<value>Bu göreve zaten başvurdunuz.</value>
+	</data>
+	<data name="Task.Application.NotFound" xml:space="preserve">
+		<value>Başvuru bulunamadı.</value>
+	</data>
+	<data name="Task.Application.AlreadyProcessed" xml:space="preserve">
+		<value>Bu başvuru zaten işleme alınmış.</value>
+	</data>
+	<data name="Task.NotInReview" xml:space="preserve">
+		<value>Görev onay bekleme durumunda değil.</value>
+	</data>
+	<data name="Task.CannotReopen" xml:space="preserve">
+		<value>Yalnızca reddedilmiş veya pasif görevler yeniden açılabilir.</value>
+	</data>
+	<data name="Task.InvalidAction" xml:space="preserve">
+		<value>Geçersiz işlem.</value>
+	</data>
+	<data name="Messaging.Channel.NotFound" xml:space="preserve">
+		<value>Mesajlaşma kanalı bulunamadı.</value>
+	</data>
+	<data name="Messaging.NotParticipant" xml:space="preserve">
+		<value>Bu kanala erişim yetkiniz yok.</value>
+	</data>
+	<data name="User.NotAuthorized" xml:space="preserve">
+		<value>Bu işlemi yapmaya yetkiniz yok.</value>
+	</data>
+	<data name="Support.Ticket.NotFound" xml:space="preserve">
+		<value>Destek talebi bulunamadı.</value>
+	</data>
+	<data name="Support.Ticket.AlreadyClosed" xml:space="preserve">
+		<value>Bu destek talebi zaten kapatılmış.</value>
+	</data>
+	<data name="Support.Ticket.NotAuthorized" xml:space="preserve">
+		<value>Bu destek talebine erişim yetkiniz yok.</value>
+	</data>
+	<data name="Team.InviteAlreadySent" xml:space="preserve">
+		<value>Bu kullanıcıya zaten davet gönderilmiş.</value>
+	</data>
+	<data name="Team.InviteNotFound" xml:space="preserve">
+		<value>Davet bulunamadı.</value>
+	</data>
+	<data name="Ban.PermanentRequestAlreadyPending" xml:space="preserve">
+		<value>Bu kullanıcı için zaten bekleyen bir kalıcı ban talebi var.</value>
+	</data>
+	<data name="Ban.RequestNotFound" xml:space="preserve">
+		<value>Ban talebi bulunamadı.</value>
+	</data>
+	<data name="Ban.RequestAlreadyReviewed" xml:space="preserve">
+		<value>Bu ban talebi zaten incelenmiş.</value>
+	</data>
+	<data name="Attachment.NotFound" xml:space="preserve">
+		<value>Ek bulunamadı.</value>
+	</data>
+	<data name="Attachment.Empty" xml:space="preserve">
+		<value>Dosya boş olamaz.</value>
+	</data>
+	<data name="Attachment.TooLarge" xml:space="preserve">
+		<value>Dosya boyutu 10 MB'ı geçemez.</value>
+	</data>
+	<data name="Attachment.InvalidType" xml:space="preserve">
+		<value>Desteklenmeyen dosya türü.</value>
+	</data>
+	<data name="Attachment.NotAuthorized" xml:space="preserve">
+		<value>Bu eki silmek için yetkiniz yok.</value>
+	</data>
+</root>

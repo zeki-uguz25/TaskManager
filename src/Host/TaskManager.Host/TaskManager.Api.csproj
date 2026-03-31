@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.11" />
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.3" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.9.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Domain\TaskManager.Domain\TaskManager.Domain.csproj" />
+    <ProjectReference Include="..\..\Core\TaskManager.Core\TaskManager.Core.csproj" />
+    <ProjectReference Include="..\..\Core\TaskManager.Core.Exception\TaskManager.Core.Exception.csproj" />
+    <ProjectReference Include="..\..\Core\TaskManager.Core.Authentication.Token\TaskManager.Core.Authentication.Token.csproj" />
+    <ProjectReference Include="..\..\Core\TaskManager.Core.Authorization\TaskManager.Core.Authorization.csproj" />
+    <ProjectReference Include="..\..\App\TaskManager.App.Db\TaskManager.App.Db.csproj" />
+    <ProjectReference Include="..\..\Service\TaskManager.Service.Auth\TaskManager.Service.Auth.csproj" />
+    <ProjectReference Include="..\..\Service\TaskManager.Service.Teams\TaskManager.Service.Teams.csproj" />
+    <ProjectReference Include="..\..\Service\TaskManager.Service.User\TaskManager.Service.User.csproj" />
+    <ProjectReference Include="..\..\Service\TaskManager.Service.Tasks\TaskManager.Service.Tasks.csproj" />
+    <ProjectReference Include="..\..\Service\TaskManager.Service.Messaging\TaskManager.Service.Messaging.csproj" />
+    <ProjectReference Include="..\..\Service\TaskManager.Service.Support\TaskManager.Service.Support.csproj" />
+    <ProjectReference Include="..\..\Service\TaskManager.Service.Notification\TaskManager.Service.Notification.csproj" />
+  </ItemGroup>
+</Project>

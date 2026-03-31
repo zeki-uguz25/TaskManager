@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+    <PackageReference Include="Testcontainers.PostgreSql" Version="3.9.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.11" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.11" />
+    <PackageReference Include="FluentAssertions" Version="6.12.0" />
+    <PackageReference Include="Moq" Version="4.20.70" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\src\App\TaskManager.App.Db\TaskManager.App.Db.csproj" />
+    <ProjectReference Include="..\src\Domain\TaskManager.Domain\TaskManager.Domain.csproj" />
+    <ProjectReference Include="..\src\Service\TaskManager.Service.Tasks\TaskManager.Service.Tasks.csproj" />
+    <ProjectReference Include="..\src\Core\TaskManager.Core.Exception\TaskManager.Core.Exception.csproj" />
+    <ProjectReference Include="..\src\Service\TaskManager.Service.Teams\TaskManager.Service.Teams.csproj" />
+    <ProjectReference Include="..\src\Service\TaskManager.Service.Support\TaskManager.Service.Support.csproj" />
+    <ProjectReference Include="..\src\Service\TaskManager.Service.Notification\TaskManager.Service.Notification.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

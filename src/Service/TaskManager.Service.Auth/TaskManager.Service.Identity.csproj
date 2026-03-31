@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\TaskManager.Core.Abstraction\TaskManager.Core.Abstraction.csproj" />
+    <ProjectReference Include="..\..\Core\TaskManager.Core.Exception\TaskManager.Core.Exception.csproj" />
+    <ProjectReference Include="..\..\Core\TaskManager.Core.Authentication.Token\TaskManager.Core.Authentication.Token.csproj" />
+    <ProjectReference Include="..\..\Core\TaskManager.Core.Authorization\TaskManager.Core.Authorization.csproj" />
+  </ItemGroup>
+</Project>

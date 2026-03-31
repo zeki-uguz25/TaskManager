@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MediatR" Version="12.4.1" />
+    <PackageReference Include="FluentValidation" Version="11.11.0" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.11.0" />
+    <PackageReference Include="MailKit" Version="4.8.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Domain\TaskManager.Domain\TaskManager.Domain.csproj" />
+    <ProjectReference Include="..\..\Core\TaskManager.Core\TaskManager.Core.csproj" />
+    <ProjectReference Include="..\..\Core\TaskManager.Core.Exception\TaskManager.Core.Exception.csproj" />
+    <ProjectReference Include="..\..\Core\TaskManager.Core.Extension\TaskManager.Core.Extension.csproj" />
+    <ProjectReference Include="..\..\Core\TaskManager.Core.Validation\TaskManager.Core.Validation.csproj" />
+    <ProjectReference Include="..\..\Core\TaskManager.Core.Authorization\TaskManager.Core.Authorization.csproj" />
+    <ProjectReference Include="..\..\App\TaskManager.App.Db\TaskManager.App.Db.csproj" />
+  </ItemGroup>
+</Project>

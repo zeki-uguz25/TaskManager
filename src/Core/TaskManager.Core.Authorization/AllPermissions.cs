@@ -1,0 +1,46 @@
+namespace TaskManager.Core.Authorization;
+
+public static class AllPermissions
+{
+    public static readonly IEnumerable<string> All =
+    [
+        "User.ViewUser",
+        "User.ListUsers",
+        "User.UpdateUser",
+        "User.DeleteUser",
+        "User.BanUser",
+        "User.UnbanUser",
+        "Teams.Create",
+        "Teams.View",
+        "Teams.Update",
+        "Teams.Join",
+        "Teams.Leave",
+        "Teams.Kick",
+        "Teams.ChangeRole",
+        "Teams.ViewJoinRequests",
+        "Teams.ApproveJoinRequest",
+        "Teams.RejectJoinRequest",
+        "Teams.InitiateVote",
+        "Teams.CastVote",
+        "Tasks.Create",
+        "Tasks.View",
+        "Tasks.Update",
+        "Tasks.Delete",
+        "Tasks.Assign",
+        "Tasks.Apply",
+        "Tasks.ApproveApplication",
+        "Tasks.ChangeStatus",
+        "Tasks.ChangeAssignmentStatus",
+        "Messaging.CreateChannel",
+        "Messaging.SendMessage",
+        "Messaging.ViewMessages",
+        "Messaging.MarkAsRead",
+        "Support.CreateTicket",
+        "Support.ViewMyTickets",
+        "Support.ViewAllTickets",
+        "Support.RespondToTicket",
+        "Support.CloseTicket",
+        "Notification.View",
+        "Notification.MarkAsRead",
+    ];
+}
