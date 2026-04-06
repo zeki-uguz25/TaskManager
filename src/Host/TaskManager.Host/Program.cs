@@ -10,6 +10,7 @@ using TaskManager.Core.Exception;
 using TaskManager.Core.Interfaces;
 using TaskManager.App.Db.Repositories;
 using TaskManager.Domain.Interfaces;
+using TaskManager.Core.Cache;
 using TaskManager.Host.BackgroundServices;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -57,6 +58,18 @@ builder.Services.AddAuthorization(options =>
 // Localization
 builder.Services.AddLocalization();
 
+// Cache — In-Memory (ekip listesi için)
+builder.Services.AddMemoryCache();
+builder.Services.AddSingleton<IMemoryCacheService, InMemoryCacheService>();
+builder.Services.AddSingleton<ICacheService, InMemoryCacheService>();
+
+// Cache — Redis (performans verisi için)
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration = builder.Configuration.GetValue<string>("Redis:ConnectionString");
+});
+builder.Services.AddSingleton<IDistributedCacheService, RedisCacheService>();
+
 // Controllers
 builder.Services.AddControllers();
 
@@ -100,6 +113,7 @@ var modules = new List<IModule>
     new TaskManager.Service.Messaging.MessagingModule(),
     new TaskManager.Service.Support.SupportModule(),
     new TaskManager.Service.Notification.NotificationModule(),
+    new TaskManager.Service.Performance.PerformanceModule(),
 };
 
 foreach (var module in modules)

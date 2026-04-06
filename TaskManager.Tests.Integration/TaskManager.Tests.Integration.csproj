@@ -29,6 +29,7 @@
     <ProjectReference Include="..\src\Service\TaskManager.Service.Teams\TaskManager.Service.Teams.csproj" />
     <ProjectReference Include="..\src\Service\TaskManager.Service.Support\TaskManager.Service.Support.csproj" />
     <ProjectReference Include="..\src\Service\TaskManager.Service.Notification\TaskManager.Service.Notification.csproj" />
+    <ProjectReference Include="..\src\Service\TaskManager.Service.Performance\TaskManager.Service.Performance.csproj" />
   </ItemGroup>
 
   <ItemGroup>

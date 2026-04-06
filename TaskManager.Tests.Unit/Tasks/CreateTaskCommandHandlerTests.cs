@@ -1,4 +1,5 @@
 using FluentAssertions;
+using Microsoft.Extensions.Logging;
 using Moq;
 using TaskManager.Core.Exception;
 using TaskManager.Domain.Entities;
@@ -18,6 +19,7 @@ public class CreateTaskCommandHandlerTests
     private readonly Mock<IChannelCreationService> _channelCreation = new();
     private readonly Mock<INotificationService> _notificationService = new();
     private readonly Mock<IUnitOfWork> _unitOfWork = new();
+    private readonly Mock<ILogger<CreateTaskCommandHandler>> _logger = new();
     private readonly CreateTaskCommandHandler _handler;
 
     public CreateTaskCommandHandlerTests()
@@ -28,7 +30,8 @@ public class CreateTaskCommandHandlerTests
             _memberRepo.Object,
             _channelCreation.Object,
             _notificationService.Object,
-            _unitOfWork.Object);
+            _unitOfWork.Object,
+            _logger.Object);
     }
 
     private CreateTaskCommand MainTaskCommand(Guid teamId, Guid userId, TaskImportance importance = TaskImportance.Medium)

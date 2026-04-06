@@ -1,6 +1,7 @@
 using FluentValidation;
 using MediatR;
 using TaskManager.Core.Exception;
+using TaskManager.Core.Interfaces;
 using TaskManager.Service.Teams.Resources;
 using TaskManager.Core.Exception.Resources;
 using TaskManager.Core.Extension;
@@ -49,12 +50,14 @@ public class UpdateTeamCommandHandler : IRequestHandler<UpdateTeamCommand>
     private readonly ITeamRepository _teamRepository;
     private readonly ITeamMemberRepository _memberRepository;
     private readonly IUnitOfWork _unitOfWork;
+    private readonly ICacheService _cache;
 
-    public UpdateTeamCommandHandler(ITeamRepository teamRepository, ITeamMemberRepository memberRepository, IUnitOfWork unitOfWork)
+    public UpdateTeamCommandHandler(ITeamRepository teamRepository, ITeamMemberRepository memberRepository, IUnitOfWork unitOfWork, ICacheService cache)
     {
         _teamRepository = teamRepository;
         _memberRepository = memberRepository;
         _unitOfWork = unitOfWork;
+        _cache = cache;
     }
 
     public async Task Handle(UpdateTeamCommand request, CancellationToken cancellationToken)
@@ -71,5 +74,7 @@ public class UpdateTeamCommandHandler : IRequestHandler<UpdateTeamCommand>
 
         _teamRepository.Update(team);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+        _cache.Remove(CacheKeys.AllTeams);
     }
 }

@@ -15,16 +15,21 @@ public class ChangeTaskStatusCommandHandlerTests
     private readonly Mock<ITaskAssignmentRepository> _assignmentRepo = new();
     private readonly Mock<ITeamAccessService> _teamAccess = new();
     private readonly Mock<INotificationService> _notificationService = new();
+    private readonly Mock<IPerformanceService> _performanceService = new();
     private readonly Mock<IUnitOfWork> _unitOfWork = new();
     private readonly ChangeTaskStatusCommandHandler _handler;
 
     public ChangeTaskStatusCommandHandlerTests()
     {
+        _performanceService.Setup(x => x.RecordTaskCompletedAsync(It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<TaskImportance>(), It.IsAny<DateTime?>(), It.IsAny<DateTime>(), It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
+        _performanceService.Setup(x => x.RecordTaskRejectedAsync(It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
+
         _handler = new ChangeTaskStatusCommandHandler(
             _taskRepo.Object,
             _assignmentRepo.Object,
             _teamAccess.Object,
             _notificationService.Object,
+            _performanceService.Object,
             _unitOfWork.Object);
     }
 

@@ -1622,6 +1622,44 @@ namespace TaskManager.App.Db.Migrations
                     b.ToTable("UserRoles");
                 });
 
+            modelBuilder.Entity("TaskManager.Domain.Entities.UserTeamPerformance", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("CompletedOnTimeCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CompletedTaskCount")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("HighOrCriticalTaskCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ParticipatedTaskCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("RejectedTaskCount")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("TeamId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("UserTeamPerformances");
+                });
+
             modelBuilder.Entity("TaskManager.Domain.Entities.Vote", b =>
                 {
                     b.Property<Guid>("Id")

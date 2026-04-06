@@ -1,5 +1,6 @@
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using TaskManager.App.Db;
 using TaskManager.App.Db.Repositories;
@@ -34,7 +35,8 @@ public class CreateTaskIntegrationTests : IntegrationTestBase
             memberRepo,
             channelCreation.Object,
             notificationService.Object,
-            unitOfWork);
+            unitOfWork,
+            NullLogger<CreateTaskCommandHandler>.Instance);
     }
 
     // Her testten önce DB'yi temizle

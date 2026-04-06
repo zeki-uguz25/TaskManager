@@ -15,16 +15,20 @@ public class AssignTaskCommandHandlerTests
     private readonly Mock<ITaskAssignmentRepository> _assignmentRepo = new();
     private readonly Mock<ITeamAccessService> _teamAccess = new();
     private readonly Mock<INotificationService> _notificationService = new();
+    private readonly Mock<IPerformanceService> _performanceService = new();
     private readonly Mock<IUnitOfWork> _unitOfWork = new();
     private readonly AssignTaskCommandHandler _handler;
 
     public AssignTaskCommandHandlerTests()
     {
+        _performanceService.Setup(x => x.RecordTaskParticipatedAsync(It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<TaskImportance>(), It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
+
         _handler = new AssignTaskCommandHandler(
             _taskRepo.Object,
             _assignmentRepo.Object,
             _teamAccess.Object,
             _notificationService.Object,
+            _performanceService.Object,
             _unitOfWork.Object);
     }
 

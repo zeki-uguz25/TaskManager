@@ -30,15 +30,17 @@ public class ApproveApplicationCommandHandler : IRequestHandler<ApproveApplicati
     private readonly ITaskAssignmentRepository _assignmentRepository;
     private readonly ITeamAccessService _teamAccess;
     private readonly INotificationService _notificationService;
+    private readonly IPerformanceService _performanceService;
     private readonly IUnitOfWork _unitOfWork;
 
-    public ApproveApplicationCommandHandler(ITaskRepository taskRepository, ITaskApplicationRepository applicationRepository, ITaskAssignmentRepository assignmentRepository, ITeamAccessService teamAccess, INotificationService notificationService, IUnitOfWork unitOfWork)
+    public ApproveApplicationCommandHandler(ITaskRepository taskRepository, ITaskApplicationRepository applicationRepository, ITaskAssignmentRepository assignmentRepository, ITeamAccessService teamAccess, INotificationService notificationService, IPerformanceService performanceService, IUnitOfWork unitOfWork)
     {
         _taskRepository = taskRepository;
         _applicationRepository = applicationRepository;
         _assignmentRepository = assignmentRepository;
         _teamAccess = teamAccess;
         _notificationService = notificationService;
+        _performanceService = performanceService;
         _unitOfWork = unitOfWork;
     }
 
@@ -114,5 +116,7 @@ public class ApproveApplicationCommandHandler : IRequestHandler<ApproveApplicati
             $"'{task.Title}' görevine başvurunuz onaylandı.",
             NotificationType.TaskApplicationApproved,
             cancellationToken);
+
+        await _performanceService.RecordTaskParticipatedAsync(application.UserId, task.TeamId, task.Importance, cancellationToken);
     }
 }

@@ -1,5 +1,6 @@
 using FluentValidation;
 using MediatR;
+using Microsoft.Extensions.Logging;
 using TaskManager.Core.Exception;
 using TaskManager.Core.Exception.Resources;
 using TaskManager.Core.Extension;
@@ -89,8 +90,9 @@ public class CreateTaskCommandHandler : IRequestHandler<CreateTaskCommand, Creat
     private readonly IChannelCreationService _channelCreation;
     private readonly INotificationService _notificationService;
     private readonly IUnitOfWork _unitOfWork;
+    private readonly ILogger<CreateTaskCommandHandler> _logger;
 
-    public CreateTaskCommandHandler(ITaskRepository taskRepository, ITeamAccessService teamAccess, ITeamMemberRepository memberRepository, IChannelCreationService channelCreation, INotificationService notificationService, IUnitOfWork unitOfWork)
+    public CreateTaskCommandHandler(ITaskRepository taskRepository, ITeamAccessService teamAccess, ITeamMemberRepository memberRepository, IChannelCreationService channelCreation, INotificationService notificationService, IUnitOfWork unitOfWork, ILogger<CreateTaskCommandHandler> logger)
     {
         _taskRepository = taskRepository;
         _teamAccess = teamAccess;
@@ -98,6 +100,7 @@ public class CreateTaskCommandHandler : IRequestHandler<CreateTaskCommand, Creat
         _channelCreation = channelCreation;
         _notificationService = notificationService;
         _unitOfWork = unitOfWork;
+        _logger = logger;
     }
 
     public async Task<CreateTaskResponse> Handle(CreateTaskCommand request, CancellationToken cancellationToken)
@@ -139,6 +142,9 @@ public class CreateTaskCommandHandler : IRequestHandler<CreateTaskCommand, Creat
         await _taskRepository.AddAsync(task);
         await _channelCreation.CreateTaskChannelAsync(task.Id, request.CreatedByUserId, cancellationToken);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+        _logger.LogInformation("Task created. TaskId: {TaskId}, Title: {Title}, TeamId: {TeamId}, CreatedByUserId: {CreatedByUserId}",
+            task.Id, task.Title, task.TeamId, task.CreatedByUserId);
 
         if (task.Importance == TaskImportance.Critical)
         {

@@ -1,5 +1,6 @@
 using FluentValidation;
 using MediatR;
+using TaskManager.Core.Interfaces;
 using TaskManager.Domain.Entities;
 using TaskManager.Service.Teams.Resources;
 using TaskManager.Domain.Enums;
@@ -68,13 +69,15 @@ public class CreateTeamCommandHandler : IRequestHandler<CreateTeamCommand, Creat
     private readonly ITeamMemberRepository _memberRepository;
     private readonly IChannelCreationService _channelCreation;
     private readonly IUnitOfWork _unitOfWork;
+    private readonly ICacheService _cache;
 
-    public CreateTeamCommandHandler(ITeamRepository teamRepository, ITeamMemberRepository memberRepository, IChannelCreationService channelCreation, IUnitOfWork unitOfWork)
+    public CreateTeamCommandHandler(ITeamRepository teamRepository, ITeamMemberRepository memberRepository, IChannelCreationService channelCreation, IUnitOfWork unitOfWork, ICacheService cache)
     {
         _teamRepository = teamRepository;
         _memberRepository = memberRepository;
         _channelCreation = channelCreation;
         _unitOfWork = unitOfWork;
+        _cache = cache;
     }
 
     public async Task<CreateTeamResponse> Handle(CreateTeamCommand request, CancellationToken cancellationToken)
@@ -101,6 +104,8 @@ public class CreateTeamCommandHandler : IRequestHandler<CreateTeamCommand, Creat
         await _memberRepository.AddAsync(manager);
         await _channelCreation.CreateTeamChannelAsync(team.Id, request.CreatedByUserId, cancellationToken);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+        _cache.Remove(CacheKeys.AllTeams);
 
         return new CreateTeamResponse(team.Id, team.Name, team.Description, team.Code, team.IsActive, 1, team.CreatedAt);
     }

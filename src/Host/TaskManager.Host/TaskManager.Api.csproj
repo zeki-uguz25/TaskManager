@@ -24,5 +24,6 @@
     <ProjectReference Include="..\..\Service\TaskManager.Service.Messaging\TaskManager.Service.Messaging.csproj" />
     <ProjectReference Include="..\..\Service\TaskManager.Service.Support\TaskManager.Service.Support.csproj" />
     <ProjectReference Include="..\..\Service\TaskManager.Service.Notification\TaskManager.Service.Notification.csproj" />
+    <ProjectReference Include="..\..\Service\TaskManager.Service.Performance\TaskManager.Service.Performance.csproj" />
   </ItemGroup>
 </Project>

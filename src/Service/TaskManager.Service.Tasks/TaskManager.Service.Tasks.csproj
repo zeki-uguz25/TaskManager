@@ -21,5 +21,6 @@
     <ProjectReference Include="..\..\Core\TaskManager.Core.Authorization\TaskManager.Core.Authorization.csproj" />
     <ProjectReference Include="..\..\App\TaskManager.App.Db\TaskManager.App.Db.csproj" />
     <ProjectReference Include="..\TaskManager.Service.Teams\TaskManager.Service.Teams.csproj" />
+    <ProjectReference Include="..\TaskManager.Service.Performance\TaskManager.Service.Performance.csproj" />
   </ItemGroup>
 </Project>

@@ -19,6 +19,7 @@
     <Project Path="src/Service/TaskManager.Service.Auth/TaskManager.Service.Auth.csproj" />
     <Project Path="src/Service/TaskManager.Service.Messaging/TaskManager.Service.Messaging.csproj" />
     <Project Path="src/Service/TaskManager.Service.Notification/TaskManager.Service.Notification.csproj" />
+    <Project Path="src/Service/TaskManager.Service.Performance/TaskManager.Service.Performance.csproj" />
     <Project Path="src/Service/TaskManager.Service.Support/TaskManager.Service.Support.csproj" />
     <Project Path="src/Service/TaskManager.Service.Tasks/TaskManager.Service.Tasks.csproj" />
     <Project Path="src/Service/TaskManager.Service.Teams/TaskManager.Service.Teams.csproj" />

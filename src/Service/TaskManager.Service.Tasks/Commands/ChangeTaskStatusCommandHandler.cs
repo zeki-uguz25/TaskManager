@@ -36,14 +36,16 @@ public class ChangeTaskStatusCommandHandler : IRequestHandler<ChangeTaskStatusCo
     private readonly ITaskAssignmentRepository _assignmentRepository;
     private readonly ITeamAccessService _teamAccess;
     private readonly INotificationService _notificationService;
+    private readonly IPerformanceService _performanceService;
     private readonly IUnitOfWork _unitOfWork;
 
-    public ChangeTaskStatusCommandHandler(ITaskRepository taskRepository, ITaskAssignmentRepository assignmentRepository, ITeamAccessService teamAccess, INotificationService notificationService, IUnitOfWork unitOfWork)
+    public ChangeTaskStatusCommandHandler(ITaskRepository taskRepository, ITaskAssignmentRepository assignmentRepository, ITeamAccessService teamAccess, INotificationService notificationService, IPerformanceService performanceService, IUnitOfWork unitOfWork)
     {
         _taskRepository = taskRepository;
         _assignmentRepository = assignmentRepository;
         _teamAccess = teamAccess;
         _notificationService = notificationService;
+        _performanceService = performanceService;
         _unitOfWork = unitOfWork;
     }
 
@@ -120,7 +122,7 @@ public class ChangeTaskStatusCommandHandler : IRequestHandler<ChangeTaskStatusCo
 
         if (notifyRejected)
         {
-            var assigneeIds = task.Assignments.Select(a => a.UserId).Distinct();
+            var assigneeIds = task.Assignments.Select(a => a.UserId).Distinct().ToList();
             foreach (var userId in assigneeIds)
             {
                 await _notificationService.SendAsync(
@@ -129,6 +131,17 @@ public class ChangeTaskStatusCommandHandler : IRequestHandler<ChangeTaskStatusCo
                     $"The task \"{task.Title}\" has been rejected. Reason: {request.RejectionReason}",
                     NotificationType.TaskRejected,
                     cancellationToken);
+
+                await _performanceService.RecordTaskRejectedAsync(userId, task.TeamId, cancellationToken);
+            }
+        }
+        else if (task.Status == Domain.Enums.TaskStatus.Completed)
+        {
+            var assigneeIds = task.Assignments.Select(a => a.UserId).Distinct().ToList();
+            foreach (var userId in assigneeIds)
+            {
+                await _performanceService.RecordTaskCompletedAsync(
+                    userId, task.TeamId, task.Importance, task.Deadline, task.CompletedAt!.Value, cancellationToken);
             }
         }
     }

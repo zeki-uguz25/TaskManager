@@ -34,14 +34,16 @@ public class AssignTaskCommandHandler : IRequestHandler<AssignTaskCommand>
     private readonly ITaskAssignmentRepository _assignmentRepository;
     private readonly ITeamAccessService _teamAccess;
     private readonly INotificationService _notificationService;
+    private readonly IPerformanceService _performanceService;
     private readonly IUnitOfWork _unitOfWork;
 
-    public AssignTaskCommandHandler(ITaskRepository taskRepository, ITaskAssignmentRepository assignmentRepository, ITeamAccessService teamAccess, INotificationService notificationService, IUnitOfWork unitOfWork)
+    public AssignTaskCommandHandler(ITaskRepository taskRepository, ITaskAssignmentRepository assignmentRepository, ITeamAccessService teamAccess, INotificationService notificationService, IPerformanceService performanceService, IUnitOfWork unitOfWork)
     {
         _taskRepository = taskRepository;
         _assignmentRepository = assignmentRepository;
         _teamAccess = teamAccess;
         _notificationService = notificationService;
+        _performanceService = performanceService;
         _unitOfWork = unitOfWork;
     }
 
@@ -112,5 +114,7 @@ public class AssignTaskCommandHandler : IRequestHandler<AssignTaskCommand>
             $"You have been assigned to the task \"{task.Title}\".",
             NotificationType.TaskAssigned,
             cancellationToken);
+
+        await _performanceService.RecordTaskParticipatedAsync(request.TargetUserId, task.TeamId, task.Importance, cancellationToken);
     }
 }

@@ -43,6 +43,7 @@ public class AppDbContext : DbContext
     public DbSet<SupportTicket> SupportTickets => Set<SupportTicket>();
     public DbSet<Notification> Notifications => Set<Notification>();
     public DbSet<PermanentBanRequest> PermanentBanRequests => Set<PermanentBanRequest>();
+    public DbSet<UserTeamPerformance> UserTeamPerformances => Set<UserTeamPerformance>();
 
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
