@@ -1,7 +1,9 @@
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
+using Moq;
 using TaskManager.App.Db;
 using TaskManager.App.Db.Repositories;
+using TaskManager.Core.Interfaces;
 using TaskManager.Domain.Entities;
 using TaskManager.Domain.Enums;
 using TaskManager.Service.Notification.Services;
@@ -22,7 +24,7 @@ public class AssignTaskCommandHandlerTests : IntegrationTestBase
         var notificationRepo = new NotificationRepository(DbContext);
         var notificationService = new NotificationService(notificationRepo, new UnitOfWork(DbContext));
         var performanceRepo = new UserTeamPerformanceRepository(DbContext);
-        var performanceService = new PerformanceService(performanceRepo, new UnitOfWork(DbContext));
+        var performanceService = new PerformanceService(performanceRepo, new UnitOfWork(DbContext), new Mock<IDistributedCacheService>().Object);
         return new AssignTaskCommandHandler(taskRepo, assignmentRepo, teamAccess, notificationService, performanceService, new UnitOfWork(DbContext));
     }
 
@@ -80,6 +82,6 @@ public class AssignTaskCommandHandlerTests : IntegrationTestBase
 
         assignment.Should().NotBeNull();
         assignment!.UserId.Should().Be(member.Id);
-        assignment.TaskId.Should().Be(task.Id);
+        assignment!.TaskId.Should().Be(task.Id);
     }
 }

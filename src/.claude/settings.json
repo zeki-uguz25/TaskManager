@@ -1,8 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(dotnet restore:*)",
-      "Bash(find 'c:\\\\Users\\\\90505\\\\Desktop\\\\Görev Yönetimi - Kopya\\\\TaskManagerV4\\\\src' -name *Validator.cs -type f)"
-    ]
-  }
-}

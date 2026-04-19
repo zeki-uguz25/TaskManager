@@ -1,5 +1,7 @@
 using FluentAssertions;
+using Microsoft.Extensions.Configuration;
 using Moq;
+using TaskManager.Core.Interfaces;
 using TaskManager.Domain.Entities;
 using TaskManager.Domain.Enums;
 using TaskManager.Domain.Interfaces;
@@ -11,11 +13,13 @@ public class GetAllTeamsQueryHandlerTests
 {
     private readonly Mock<ITeamRepository> _teamRepo = new();
     private readonly Mock<ITeamMemberRepository> _memberRepo = new();
+    private readonly Mock<ICacheService> _cache = new();
     private readonly GetAllTeamsQueryHandler _handler;
 
     public GetAllTeamsQueryHandlerTests()
     {
-        _handler = new GetAllTeamsQueryHandler(_teamRepo.Object, _memberRepo.Object);
+        var config = new ConfigurationBuilder().Build();
+        _handler = new GetAllTeamsQueryHandler(_teamRepo.Object, _memberRepo.Object, _cache.Object, config);
     }
 
     [Fact]

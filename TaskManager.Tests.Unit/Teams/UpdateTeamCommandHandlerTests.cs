@@ -1,6 +1,7 @@
 using FluentAssertions;
 using Moq;
 using TaskManager.Core.Exception;
+using TaskManager.Core.Interfaces;
 using TaskManager.Domain.Entities;
 using TaskManager.Domain.Enums;
 using TaskManager.Domain.Interfaces;
@@ -13,6 +14,7 @@ public class UpdateTeamCommandHandlerTests
     private readonly Mock<ITeamRepository> _teamRepo = new();
     private readonly Mock<ITeamMemberRepository> _memberRepo = new();
     private readonly Mock<IUnitOfWork> _unitOfWork = new();
+    private readonly Mock<ICacheService> _cache = new();
     private readonly UpdateTeamCommandHandler _handler;
 
     public UpdateTeamCommandHandlerTests()
@@ -20,7 +22,8 @@ public class UpdateTeamCommandHandlerTests
         _handler = new UpdateTeamCommandHandler(
             _teamRepo.Object,
             _memberRepo.Object,
-            _unitOfWork.Object);
+            _unitOfWork.Object,
+            _cache.Object);
     }
 
     [Fact]
